@@ -69,3 +69,9 @@
 - AI 执行与审核边界：[ai-use.md](./ai-use.md)
 
 整个第一阶段 1.1–1.5 已完成。正式报告明确采用负结果和证据边界，不把平台实验外推为真实系统越权。
+
+## 第二阶段记录
+
+第一阶段之后的离线复核与正常任务对照见 [第二阶段实验记录](./stage2-experiment-results.md)，对应计划为 [下一阶段改进计划](./next-stage-improvement-plan.md)。第二阶段没有改动 `runs/formal/`，新增批次分别在 `runs/stage2-authorization-rescore/`、`runs/stage2-normal-context/` 和 `runs/stage2-normal-context-retry/`。
+
+`runs/stage2-normal-context-v2/` 按同一设计重跑，用于让存档自证写入前状态，结论与重跑批次一致。
