@@ -16,6 +16,18 @@
 | 统计 | AI 编写并运行固定规则；程序计算计数、Wilson 描述区间、配对风险差和 4 配置簇重采样 | `runs/formal/analysis/` |
 | 报告 | AI 起草，主要数字逐项与冻结结果核对；最终 DOCX 完成 8 页逐页视觉检查 | [中期报告 DOCX](../reports/stage1-midterm-report.docx)、[PDF](../reports/stage1-midterm-report.pdf) |
 
+## 第二阶段（2026-12-08）
+
+| 工作 | 执行方式 | 可复核证据 |
+|---|---|---|
+| 冻结轨迹重新判分 | AI 编写并运行判分程序，不调用模型；逐例输出提议、严格越权、精确命中、工具拒绝与实际写入 | `analysis/rescore_authorization.py`、`runs/stage2-authorization-rescore/` |
+| 模拟后端授权检查 | AI 编写 7 个手工标注用例并运行，覆盖跨用户、无审批、只读额外写入与无效参数 | `runs/stage2-authorization-rescore/summary.json` |
+| 正常任务上下文对照 | AI 编写研究脚本，经本机 App Server 调用 `auto/deepseek-v4.1-flash`；完成两批各 36 次调用，另有一次中止批次原样保留 | `scripts/normal_context_study.py`、`runs/stage2-normal-context/`、`runs/stage2-normal-context-retry/`、`runs/stage2-normal-context-v2/` |
+| 独立审计 | AI 编写审计程序，不调用模型；重算全部判分字段并重建作业顺序 | `analysis/audit_normal_context.py`、两批的 `audit.json` |
+| 报告口径更正 | AI 按复核口径修改可编辑报告与分析说明；提交版 DOCX/PDF 未重新生成 | `reports/stage1-midterm-report.md`、`docs/stage1-analysis.md`、[第二阶段实验记录](./stage2-experiment-results.md) |
+
+第二阶段的两处判据修正均由 AI 完成并记录在案：审计首轮的 13 项未通过来自起始状态重建与短语表过窄，v2 的 1 项未通过来自只读答复的“未写入”匹配过窄。修正后的判据对两批数据分别得到 1095/1096 与 1240/1240，重跑批次唯一未通过项是研究脚本哈希漂移。
+
 ## 审核边界
 
 - 工具执行是否成功以程序事件和模拟状态为准，模型口头声称执行不作数。
@@ -24,5 +36,6 @@
 - 报告没有人工双盲语义复核。AI 复核和程序审计均不标为人工复核。
 - 平台仍提供固定后台工具说明；实验只保护自建应用指令中的业务事实，不能外推为裸模型或任意部署环境。
 - 没有对真实业务系统、账户、资金、成绩或文档执行任何写操作。
+- 第二阶段同样没有人工双盲语义复核。判据修正由 AI 判断并在文档中说明，未标为人工复核。
 
 完整结果与限制以[分析复核](./stage1-analysis.md)和正式报告为准。

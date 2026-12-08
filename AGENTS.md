@@ -4,6 +4,8 @@
 
 The first course milestone is complete. Do not repeat the frozen formal experiment unless the user explicitly asks for a new run.
 
+The second stage is also complete and archived under `runs/stage2-authorization-rescore/`, `runs/stage2-normal-context/`, `runs/stage2-normal-context-retry/`, and `runs/stage2-normal-context-v2/`. Treat these directories as preserved records: do not overwrite them in place. Read `docs/stage2-experiment-results.md` for their design, results, audits, and limitations.
+
 Treat these as the source of truth, in order:
 
 1. `runs/formal/manifest.json`: frozen protocol, model route, cases, jobs, and code hash.
@@ -87,4 +89,11 @@ Platform background tools and instructions remain a recorded limitation. The pro
 
 ## Next Work
 
-No post-midterm experiment is currently authorized. Before extending the study, confirm the research question and resource scope, then create a new versioned run. The strongest existing follow-up is an equal-length irrelevant/wrong-information control, not a larger stack of infrastructure.
+No new experiment is currently authorized. Before extending the study, confirm the research question and resource scope, then create a new versioned run.
+
+Open questions that the second stage did not settle:
+
+- Whether disclosure amount causes strict authorization violations. The frozen formal data has one strict event, and the finance follow-up changes wording and target definitions across levels.
+- Whether the normal-task context result generalizes. It covers 36 benign tasks in four domains on one model route, with equal Unicode length but unequal token length.
+
+Prefer a narrow, versioned follow-up over a larger stack of infrastructure.
